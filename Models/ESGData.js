@@ -43,7 +43,8 @@ const esgDataSchema = new mongoose.Schema({
     // Environment Data
     environment: {
         renewableEnergy: {
-            value: String,  // kWh/month or percentage
+            value: String,  // kWh/year - Renewable energy consumption
+            totalEnergyConsumption: String,  // kWh/year - Total energy consumption
             certificate: [String],  // renewable-energy certificates
             points: { type: Number, default: 0 },
             remarks: String,

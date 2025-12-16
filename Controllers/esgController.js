@@ -477,6 +477,7 @@ export const updateCompanyInfo = async (req, res) => {
                 companyId,
                 companyInfo: {
                     ...data,
+                    registrationCertificate: data.registrationCertificate || [],
                     lastUpdated: new Date()
                 }
             });
@@ -484,7 +485,10 @@ export const updateCompanyInfo = async (req, res) => {
             // Update existing ESG data
             console.log('Updating existing company info');
             esgData.companyInfo = {
+                ...esgData.companyInfo,
                 ...data,
+                // Ensure registrationCertificate is always an array
+                registrationCertificate: data.registrationCertificate || esgData.companyInfo.registrationCertificate || [],
                 lastUpdated: new Date()
             };
         }
@@ -618,8 +622,9 @@ const calculateEnvironmentalCompletion = (environment) => {
         if (environment[section]) {
             switch (section) {
                 case 'renewableEnergy':
-                    totalFields += 2; // value and certificate
+                    totalFields += 3; // value, totalEnergyConsumption, and certificate
                     if (environment[section].value && environment[section].value !== '') completedFields++;
+                    if (environment[section].totalEnergyConsumption && environment[section].totalEnergyConsumption !== '') completedFields++;
                     if (environment[section].certificate && environment[section].certificate !== '') completedFields++;
                     break;
 
